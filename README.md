@@ -28,9 +28,11 @@ profile = {
     "available"    : "Immediately",
     "focus"        : ["Agentic Systems", "LLM Evaluation", "RAG", "Agent Safety", "MLOps"],
     "frameworks"   : ["LangGraph", "Microsoft Agent Framework", "MCP", "FastAPI", "Langfuse"],
-    "latest"       : "Scholium — LangGraph research agent, live on Hugging Face Spaces",
-    "hackathons"   : ["HackerRank Orchestrate Jun '26 — #16 / 1,773 (Top 1%)",
-                      "HackerRank Orchestrate Aug '26 — #70 / 1,983"],
+    "latest"       : "Sri, my portfolio's assistant, and the Scholium audit (srikanthreddynandireddy.me)",
+    "hackathons"   : ["HackerRank Orchestrate Jun '26 — #16 / 1,773 (top 0.9%)",
+                      "HackerRank Orchestrate Aug '26 — #70 / 1,983",
+                      "HackerRank Orchestrate Sep '26 — #239 / 3,062",
+                      "HackerRank Orchestrate Oct '26 — #56 / 4,090 (top 1.4%)"],
     "portfolio"    : "https://srikanthreddynandireddy.me",
     "gfg_streak"   : "255 consecutive days",
 }
@@ -38,14 +40,9 @@ profile = {
 
 I build **agentic AI systems and the evaluation around them** — LangGraph agents with fail-closed
 guardrails, frozen eval sets and regression gates, multi-agent Critic/Verifier loops, MCP
-integrations, and the serving work that puts them behind a live endpoint you can hit with `curl`.
-My READMEs publish where a system scores worse, not just where it scores best.
-
-```bash
-# Scholium is live — it answers from 150 arXiv ML papers and cites its sources.
-# The Space sleeps when idle, so the first call can take a moment.
-curl -s -X POST https://godvillain-scholium.hf.space/query -H 'Content-Type: application/json' -d '{"question": "What is the top-1 error rate achieved by LPA (mean + varied bound) using ResNet-110 on the CIFAR-100 dataset?", "stream": false}'
-```
+integrations, and the cost and safety bounds around them. My READMEs publish where a system scores
+worse, not just where it scores best, and **[srikanthreddynandireddy.me](https://srikanthreddynandireddy.me)** has a case study for each,
+including what went wrong.
 
 ---
 
@@ -55,23 +52,49 @@ curl -s -X POST https://godvillain-scholium.hf.space/query -H 'Content-Type: app
 <tr>
 <td width="50%" valign="top">
 
-### 📚 Scholium — LangGraph Research Agent &nbsp; [![Live](https://img.shields.io/badge/Live-Demo-00e5a0?style=flat-square&logo=huggingface&logoColor=white)](https://godvillain-scholium.hf.space)
-Grounded QA agent over **150 arXiv ML papers** — my hand-rolled ReAct agent rebuilt as a typed **LangGraph** state graph with checkpoints and fail-closed guardrails. A **frozen 69-item eval set** drives a regression gate; the LLM judge is checked against 25 human-scored answers. Public **FastAPI** service on Hugging Face Spaces with SSE streaming, per-IP rate limiting, a restart-durable **$0.50/day cost ceiling**, and Langfuse tracing. Billing reconciliation showed only 24% of 27.27M billed prompt tokens had been recorded — the post-mortem publishes that, and where v3 scores *below* v2.1.
+### 📚 Scholium — LangGraph Research Agent
+Grounded QA agent over **150 arXiv ML papers** — my hand-rolled ReAct agent rebuilt as a typed **LangGraph** state graph with checkpoints and fail-closed guardrails. A **frozen 69-item eval set** drives a regression gate; the LLM judge is checked against 25 human-scored answers. It ran as a public **FastAPI** service on Hugging Face Spaces (offline since Nov 2026) with SSE streaming, per-IP rate limiting, a restart-durable **$0.50/day cost ceiling**, and Langfuse tracing. Billing reconciliation showed only 24% of 27.27M billed prompt tokens had been recorded — the post-mortem publishes that, and where v3 scores *below* v2.1.
 
 `LangGraph` `Gemini` `FastAPI` `Langfuse` `Docker` `HF Spaces`
 
 [![GitHub](https://img.shields.io/badge/GitHub-View-181717?style=flat-square&logo=github)](https://github.com/GodVilan/langgraph-research-agent)
 [![Post-mortem](https://img.shields.io/badge/Post--mortem-Read-6b7280?style=flat-square)](https://github.com/GodVilan/langgraph-research-agent/blob/main/docs/POSTMORTEM.md)
+[![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/scholium)
 
 </td>
 <td width="50%" valign="top">
 
 ### 🛰️ Multi-Modal Evidence Review
-Two-stage **VLM agent** for insurance-claim adjudication — perception is split from reconciliation, so claim text and EXIF metadata cannot move a verdict. Ranked **16 / 1,773 — Top 1%** at HackerRank Orchestrate (June 2026). **95% valid-image accuracy** on 20 labeled claims (29 images), up from 60% single-pass; verdicts held on **7 of 8** adversarial injection twins; est. **~$0.017/claim** (44 claims, cold cache).
+Two-stage **VLM agent** for insurance-claim adjudication — perception is split from reconciliation, so claim text never reaches the stage that reads the photos. Ranked **16 / 1,773 (top 0.9%)** at HackerRank Orchestrate (June 2026). On 20 labelled claims (29 images), claim status was 70% against the single-pass baseline's 75%; I shipped it for better-calibrated risk flags and severity (70% vs 25%). The verdict held on **7 of 8** injection twins, and one flipped; est. **~$0.017/claim** (44 claims, cold cache).
 
 `Claude Sonnet 4.6` `VLM` `Prompt Engineering` `Eval-Driven Dev`
 
 [![GitHub](https://img.shields.io/badge/GitHub-View-181717?style=flat-square&logo=github)](https://github.com/GodVilan/HackerRank-Orchestrate-June-2026)
+[![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/evidence-review)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🗑️ Deletion Audit Agent
+Evidence-backed audits of data-deletion requests: a bounded **Claude** agent extracts facts from requests, screenshots and PDFs, and a deterministic rules engine sets the status and every step. Ranked **#56 / 4,090 (top 1.4%)** at HackerRank Orchestrate (October 2026), final score 79.4. On the 32 public samples: field accuracy 172/193 (89.1%), steps exactly right 17/32.
+
+`Claude` `Agent Tools` `Rules Engine` `Evaluation`
+
+[![GitHub](https://img.shields.io/badge/GitHub-View-181717?style=flat-square&logo=github)](https://github.com/GodVilan/deletion-audit-agent)
+[![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/deletion-audit)
+
+</td>
+<td width="50%" valign="top">
+
+### 💬 Sri — my portfolio's assistant
+Answers questions about my work only from the portfolio's own pages, linking the section it used. BM25 retrieval in plain JS, one **Claude Haiku** call, and deterministic checks for leaks, unsupported figures and claims the site doesn't make, behind a durable **$0.15/day** ceiling. On a frozen 41-item eval: 18 of 20 answerable questions correct.
+
+`Claude Haiku` `BM25` `Vercel` `Upstash` `Eval Gate`
+
+[![Try it](https://img.shields.io/badge/Try%20it-srikanthreddynandireddy.me-C8371D?style=flat-square)](https://srikanthreddynandireddy.me)
+[![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/assistant)
 
 </td>
 </tr>
@@ -90,11 +113,12 @@ Personalized **notify / digest / mute** routing for **110 text, image, and voice
 <td width="50%" valign="top">
 
 ### 💊 MedsGuard Agent
-LLM medication-logging agent with a **deterministic safety spine** — the model is load-bearing at exactly two edges, everything between is deterministic Python. Writes are gated by a **single-use signed JWT** (unique JTI, 300s TTL, subject binding), so a compromised model *provably* cannot log an off-schedule dose. A pass^k (k=5) harness surfaced 2 reflected injection leaks a single run missed.
+LLM medication-logging agent with a **deterministic safety spine** — the model is load-bearing at exactly two edges, everything between is deterministic Python. The medication is re-checked against the schedule after the model answers; a dose logged as taken also needs a **single-use signed JWT** (unique JTI, 300s TTL, subject binding) and a person's confirmation, while skipped and missed doses are written after the policy screen. Harness results aren't committed, so no pass rate is claimed.
 
 `MCP` `Gemini 3.1 Pro` `HMAC + JWT` `SQLite` `HITL`
 
 [![GitHub](https://img.shields.io/badge/GitHub-View-181717?style=flat-square&logo=github)](https://github.com/GodVilan/medsguard-agent)
+[![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/medsguard)
 [![Writeup](https://img.shields.io/badge/Writeup-Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://kaggle.com/competitions/vibecoding-agents-capstone-project/writeups/medsguard-an-llm-driven-medication-agent-with-a-d)
 
 </td>
@@ -148,9 +172,9 @@ BERT + Wav2Vec2 + ViT cross-modal **Transformer fusion** (4 layers, 8 heads). **
 
 **Also on the bench**
 
-- 🔍 [arXiv Agent v2.1](https://github.com/GodVilan/arXiv-Agent) — Scholium's predecessor: hand-rolled ReAct loop, layout-aware RAG, adversarial peer-review audit, recursive citation tracing
+- 🔍 [arXiv Agent v2.1](https://github.com/GodVilan/arXiv-Agent) — Scholium's predecessor (superseded; its benchmark numbers are retracted): hand-rolled ReAct loop, layout-aware RAG, adversarial peer-review audit, recursive citation tracing
 - 📊 [arXiv RAG Benchmark](https://github.com/GodVilan/arXiv-rag) — empirical study of 4 retrievers × 3 chunk sizes over 150 papers
-- 🎬 [DARE-Rec](https://github.com/GodVilan/Netflix-Personalized-Recommender) — LightGCN + EASE^R + iALS ensemble with MMR diversity re-ranking and a Thompson Sampling bandit (simulated A/B), served with FastAPI + Docker
+- 🎬 [DARE-Rec](https://github.com/GodVilan/Netflix-Personalized-Recommender) — LightGCN + EASE^R + iALS ensemble with MMR diversity re-ranking and a Thompson Sampling bandit (simulated A/B), served with FastAPI + Docker · [case study](https://srikanthreddynandireddy.me/work/dare-rec)
 - 📰 [Fake News Detection](https://github.com/GodVilan/Fake-News-Detection-Using-TF-IDF-Logistic-Regression-and-DistilBERT-Transformer-Models) — TF-IDF + Logistic Regression vs. DistilBERT on 62,834 articles, with F1-threshold tuning
 
 ---
@@ -236,8 +260,9 @@ BERT + Wav2Vec2 + ViT cross-modal **Transformer fusion** (4 layers, 8 heads). **
 | Award | Details |
 |---|---|
 | 🥇 **Graduate Student Achievement Award 2025–2026** | University of Central Missouri Graduate Studies — *Recognized for exceptional scholastic achievement, exemplary contributions to Data Science & AI, and outstanding character and leadership* |
-| 🏅 **HackerRank Orchestrate — Top 1%** | Ranked **16 / 1,773** · 24-hour AI agent hackathon (June 2026) |
+| 🏅 **HackerRank Orchestrate — top 0.9%** | Ranked **16 / 1,773** · 24-hour AI agent hackathon (June 2026) |
 | 🎖️ **HackerRank Orchestrate — August 2026** | Ranked **70 / 1,983** · Final score 73.1 / 100 (up from 66.5 in June) |
+| 🏅 **HackerRank Orchestrate — October 2026** | Ranked **56 / 4,090** (top 1.4%) · Final score 79.4 / 100 |
 | 🥇 **Global Rank 1** | CodeChef May Long Two — Division 4 Rated |
 | 🏆 **National Finalist** | IICC Coding Competition — Top 1% of 100,000+ participants |
 | 🥉 **Bronze Medal** | Ranked Top 3 in B.Tech Academic Program |
