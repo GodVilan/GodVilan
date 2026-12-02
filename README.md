@@ -138,7 +138,7 @@ LLM medication-logging agent with a **deterministic safety spine** — the model
 <td width="50%" valign="top">
 
 ### 🛡️ Real-Time Fraud Detection (MLOps)
-End-to-end MLOps system on **284,807 transactions** (0.172% fraud) — GitHub Actions CI/CD with a training workflow, **MLflow Model Registry** (PostgreSQL on Amazon RDS, artifacts in S3), and a Dockerized **FastAPI** service on AWS EC2 behind Nginx with `/predict` + `/predict-batch`, API-key auth, and rate limiting. SMOTE applied to the training split only.
+End-to-end MLOps system on **284,807 transactions** (0.172% fraud) — GitHub Actions CI/CD with a training workflow, **MLflow Model Registry** (PostgreSQL on Amazon RDS, artifacts in S3), and a Dockerized **FastAPI** service that ran on AWS EC2 behind Nginx (the AWS resources were shut down when the free tier ended) with `/predict` + `/predict-batch`, API-key auth, and rate limiting. SMOTE applied to the training split only.
 
 `MLflow` `FastAPI` `Docker` `AWS` `GitHub Actions` `XGBoost`
 
