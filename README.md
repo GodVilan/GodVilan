@@ -28,11 +28,12 @@ profile = {
     "available"    : "Immediately",
     "focus"        : ["Agentic Systems", "LLM Evaluation", "RAG", "Agent Safety", "MLOps"],
     "frameworks"   : ["LangGraph", "Microsoft Agent Framework", "MCP", "FastAPI", "Langfuse"],
-    "latest"       : "Sri, my portfolio's assistant, and the Scholium audit (srikanthreddynandireddy.me)",
+    "latest"       : "Campaign Budget Agent: HackerRank Orchestrate Dec '26, #63 / 4,448 (top 1.4%)",
     "hackathons"   : ["HackerRank Orchestrate Jun '26 — #16 / 1,773 (top 0.9%)",
                       "HackerRank Orchestrate Aug '26 — #70 / 1,983",
                       "HackerRank Orchestrate Sep '26 — #239 / 3,062",
-                      "HackerRank Orchestrate Oct '26 — #56 / 4,090 (top 1.4%)"],
+                      "HackerRank Orchestrate Oct '26 — #56 / 4,090 (top 1.4%)",
+                      "HackerRank Orchestrate Dec '26 — #63 / 4,448 (top 1.4%)"],
     "portfolio"    : "https://srikanthreddynandireddy.me",
     "gfg_streak"   : "255 consecutive days",
 }
@@ -64,6 +65,19 @@ Grounded QA agent over **150 arXiv ML papers** — my hand-rolled ReAct agent re
 </td>
 <td width="50%" valign="top">
 
+### 📈 Campaign Budget Agent
+Evidence-backed ad budget plans: a bounded **Claude Opus 5.5** agent reads the client's question, limit reasons, measurement notes, ad copy, images and video, and proposes constraints that must **quote their source verbatim**. A deterministic engine does every number; a fail-closed verifier diffs each proposal and sends it back for up to 2 repairs, otherwise the engine-only plan ships, flagged. Ranked **#63 / 4,448 (top 1.4%)** at HackerRank Orchestrate (December 2026), final score 80.3. On the 37 public samples the agent took rows exactly right from 15/37 (engine alone) to **30/37**; the output CSV was still the weakest part (21.6/30), and the README lists the rest: over-citation, and two rules no sample tests that still moved money.
+
+`Claude Opus 5.5` `Agent Tools` `Deterministic Engine` `Fail-Closed Gate` `Evaluation`
+
+[![GitHub](https://img.shields.io/badge/GitHub-View-181717?style=flat-square&logo=github)](https://github.com/GodVilan/campaign-budget-agent)
+[![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/campaign-budget)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
 ### 🛰️ Multi-Modal Evidence Review
 Two-stage **VLM agent** for insurance-claim adjudication — perception is split from reconciliation, so claim text never reaches the stage that reads the photos. Ranked **16 / 1,773 (top 0.9%)** at HackerRank Orchestrate (June 2026). On 20 labelled claims (29 images), claim status was 70% against the single-pass baseline's 75%; I shipped it for better-calibrated risk flags and severity (70% vs 25%). The verdict held on **7 of 8** injection twins, and one flipped; est. **~$0.017/claim** (44 claims, cold cache).
 
@@ -73,8 +87,6 @@ Two-stage **VLM agent** for insurance-claim adjudication — perception is split
 [![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/evidence-review)
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 🗑️ Deletion Audit Agent
@@ -86,6 +98,8 @@ Evidence-backed audits of data-deletion requests: a bounded **Claude** agent ext
 [![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/deletion-audit)
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 💬 Sri — my portfolio's assistant
@@ -97,8 +111,6 @@ Answers questions about my work only from the portfolio's own pages, linking the
 [![Case study](https://img.shields.io/badge/Case%20study-Read-C8371D?style=flat-square)](https://srikanthreddynandireddy.me/work/assistant)
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 📨 Message Notification Router
@@ -110,6 +122,8 @@ Personalized **notify / digest / mute** routing for **110 text, image, and voice
 [![Eval Report](https://img.shields.io/badge/Eval%20Report-Read-6b7280?style=flat-square)](https://github.com/GodVilan/Hackerrank-Orchestrate-aug26/blob/HEAD/code/evaluation/evaluation_report.md)
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 💊 MedsGuard Agent
@@ -122,8 +136,6 @@ LLM medication-logging agent with a **deterministic safety spine** — the model
 [![Writeup](https://img.shields.io/badge/Writeup-Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://kaggle.com/competitions/vibecoding-agents-capstone-project/writeups/medsguard-an-llm-driven-medication-agent-with-a-d)
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 🧠 TalentFabric AI
@@ -135,6 +147,8 @@ LLM medication-logging agent with a **deterministic safety spine** — the model
 [![Demo](https://img.shields.io/badge/Demo-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/Vq-X2NIaruo)
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 🛡️ Real-Time Fraud Detection (MLOps)
@@ -145,8 +159,6 @@ End-to-end MLOps system on **284,807 transactions** (0.172% fraud) — GitHub Ac
 [![GitHub](https://img.shields.io/badge/GitHub-View-181717?style=flat-square&logo=github)](https://github.com/GodVilan/Real-Time-CCFDS-With-MLOPs)
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 🦠 US COVID-19 Mortality Forecasting &nbsp; [![Live](https://img.shields.io/badge/Live-Dashboard-00e5a0?style=flat-square&logo=render)](https://us-covid-19-mortality-intelligence.onrender.com/)
@@ -157,21 +169,12 @@ SARIMAX vs. Prophet vs. XGBoost on 3,300+ records with rolling cross-validation.
 [![GitHub](https://img.shields.io/badge/GitHub-View-181717?style=flat-square&logo=github)](https://github.com/GodVilan/US-COVID-19-Mortality-Intelligence-Forecasting-System)
 
 </td>
-<td width="50%" valign="top">
-
-### 🎭 Multimodal Emotion Recognition
-BERT + Wav2Vec2 + ViT cross-modal **Transformer fusion** (4 layers, 8 heads). **59.96% accuracy, 60.66% weighted F1** on 7-class MELD, with class-weighted loss for label imbalance.
-
-`PyTorch` `BERT` `Wav2Vec2` `ViT` `HuggingFace`
-
-[![GitHub](https://img.shields.io/badge/GitHub-View-181717?style=flat-square&logo=github)](https://github.com/GodVilan/Multimodal-Emotion-Recognition-MELD-via-Cross-Modal-Transformers)
-
-</td>
 </tr>
 </table>
 
 **Also on the bench**
 
+- 🎭 [Multimodal Emotion Recognition](https://github.com/GodVilan/Multimodal-Emotion-Recognition-MELD-via-Cross-Modal-Transformers) — BERT + Wav2Vec2 + ViT cross-modal Transformer fusion; 59.96% accuracy, 60.66% weighted F1 on 7-class MELD
 - 🔍 [arXiv Agent v2.1](https://github.com/GodVilan/arXiv-Agent) — Scholium's predecessor (superseded; its benchmark numbers are retracted): hand-rolled ReAct loop, layout-aware RAG, adversarial peer-review audit, recursive citation tracing
 - 📊 [arXiv RAG Benchmark](https://github.com/GodVilan/arXiv-rag) — empirical study of 4 retrievers × 3 chunk sizes over 150 papers
 - 🎬 [DARE-Rec](https://github.com/GodVilan/Netflix-Personalized-Recommender) — LightGCN + EASE^R + iALS ensemble with MMR diversity re-ranking and a Thompson Sampling bandit (simulated A/B), served with FastAPI + Docker · [case study](https://srikanthreddynandireddy.me/work/dare-rec)
@@ -263,6 +266,7 @@ BERT + Wav2Vec2 + ViT cross-modal **Transformer fusion** (4 layers, 8 heads). **
 | 🏅 **HackerRank Orchestrate — top 0.9%** | Ranked **16 / 1,773** · 24-hour AI agent hackathon (June 2026) |
 | 🎖️ **HackerRank Orchestrate — August 2026** | Ranked **70 / 1,983** · Final score 73.1 / 100 (up from 66.5 in June) |
 | 🏅 **HackerRank Orchestrate — October 2026** | Ranked **56 / 4,090** (top 1.4%) · Final score 79.4 / 100 |
+| 🏅 **HackerRank Orchestrate — December 2026** | Ranked **63 / 4,448** (top 1.4%) · Final score 80.3 / 100 |
 | 🥇 **Global Rank 1** | CodeChef May Long Two — Division 4 Rated |
 | 🏆 **National Finalist** | IICC Coding Competition — Top 1% of 100,000+ participants |
 | 🥉 **Bronze Medal** | Ranked Top 3 in B.Tech Academic Program |
